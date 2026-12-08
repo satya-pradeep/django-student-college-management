@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Student</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        input { padding: 8px; margin-right: 10px; }
+        button { padding: 8px 15px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>Edit Student</h1>
+    <form method="POST">
+        {% csrf_token %}
+        <input type="text" name="name" value="{{ student.name }}" required>
+        <input type="number" name="age" value="{{ student.age }}" required>
+        <input type="text" name="course" value="{{ student.course }}" required>
+        <button type="submit">Update Student</button>
+        <a href="/">Cancel</a>
+    </form>
+</body>
+</html>

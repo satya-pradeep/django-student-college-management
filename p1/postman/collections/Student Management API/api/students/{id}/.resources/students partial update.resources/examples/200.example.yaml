@@ -1,0 +1,65 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/students/:id/"
+  method: PATCH
+  headers:
+    - key: Content-Type
+      value: application/json
+    - key: Accept
+      value: application/json
+    - key: sessionid
+      value: <API Key>
+      description: "Added as a part of security scheme: apikey"
+  pathVariables:
+    - key: id
+      value: "3691"
+      disabled: false
+      description: A unique integer value identifying this student.
+  body:
+    type: json
+    content: |-
+      {
+        "name": "string",
+        "age": 829464111,
+        "course": "string"
+      }
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "age": -1058688665,
+        "course": "string",
+        "id": 3560,
+        "name": "string"
+      }
+    $type: |-
+      {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "age": {
+            "type": "integer",
+            "minimum": -2147483648,
+            "maximum": 2147483647
+          },
+          "course": {
+            "type": "string",
+            "maxLength": 100
+          }
+        },
+        "required": [
+          "age",
+          "course",
+          "id",
+          "name"
+        ]
+      }
+order: 1000

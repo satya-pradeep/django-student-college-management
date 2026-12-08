@@ -1,0 +1,64 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/api/students/"
+  method: GET
+  headers:
+    - key: Accept
+      value: application/json
+    - key: sessionid
+      value: <API Key>
+      description: "Added as a part of security scheme: apikey"
+  body:
+    type: text
+    content: ""
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    Content-Type: application/json
+  body:
+    type: json
+    content: |-
+      [
+        {
+          "age": 883998689,
+          "course": "string",
+          "id": 9960,
+          "name": "string"
+        },
+        {
+          "age": -1090614122,
+          "course": "string",
+          "id": 7722,
+          "name": "string"
+        }
+      ]
+    $type: |-
+      {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "maxLength": 100
+            },
+            "age": {
+              "type": "integer",
+              "minimum": -2147483648,
+              "maximum": 2147483647
+            },
+            "course": {
+              "type": "string",
+              "maxLength": 100
+            }
+          },
+          "required": [
+            "age",
+            "course",
+            "id",
+            "name"
+          ]
+        }
+      }
+order: 1000
