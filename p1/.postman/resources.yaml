@@ -1,0 +1,10 @@
+# Use this workspace to collaborate
+workspace:
+  id: 026c44e0-e82c-4f51-8541-f595760d5a2a
+
+localResources:
+  specs:
+    - ../postman/specs/Student Management API/index.yaml
+resourceNameMappings:
+  specs:
+    - ../postman/specs/Student Management API/index.yaml: Student Management API

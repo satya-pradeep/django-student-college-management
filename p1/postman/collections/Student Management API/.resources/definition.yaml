@@ -1,0 +1,4 @@
+$kind: collection
+description: Full CRUD API for managing students in MySQL
+variables:
+  baseUrl: /
