@@ -9,7 +9,7 @@
         .btn-save { background: #007bff; padding: 8px 14px; }
         .btn-edit { background: #28a745; }
         .btn-delete { background: #dc3545; }
-        table { width: 100%; border-collapse: collapse; margin-top: 25px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 25px; margin-bottom: 35px; }
         th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
         th { background-color: #f4f4f4; }
     </style>
@@ -32,6 +32,8 @@
                 <th>Name</th>
                 <th>Code</th>
                 <th>Location</th>
+                <th>Avg Rating</th>
+                <th>Reviews</th>
                 <th>Actions</th>
             </tr>
         </thead>
@@ -42,6 +44,8 @@
                 <td>{{ college.name }}</td>
                 <td>{{ college.code }}</td>
                 <td>{{ college.location }}</td>
+                <td>{% if college.average_rating %}{{ college.average_rating|floatformat:2 }} / 5{% else %}No ratings yet{% endif %}</td>
+                <td>{{ college.total_reviews }}</td>
                 <td>
                     <a href="{% url 'edit_college' college.id %}" class="btn btn-edit">Edit</a>
                     <form action="{% url 'delete_college' college.id %}" method="POST" style="display:inline;">
@@ -52,7 +56,37 @@
             </tr>
             {% empty %}
             <tr>
-                <td colspan="5">No colleges in the database yet.</td>
+                <td colspan="7">No colleges in the database yet.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <h2>All College Feedbacks</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Student Name</th>
+                <th>College</th>
+                <th>Rating</th>
+                <th>Comment</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for fb in feedbacks %}
+            <tr>
+                <td>{{ fb.id }}</td>
+                <td>{{ fb.student_name }}</td>
+                <td>{{ fb.college.name }}</td>
+                <td>{{ fb.rating }} / 5</td>
+                <td>{{ fb.comment }}</td>
+                <td>{{ fb.created_at|date:"Y-m-d H:i" }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6">No feedbacks submitted yet.</td>
             </tr>
             {% endfor %}
         </tbody>

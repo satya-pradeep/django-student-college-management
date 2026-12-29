@@ -15,6 +15,10 @@ urlpatterns = [
     path('update/<int:pk>/', views.update_student, name='update_student'),
     path('delete/<int:pk>/', views.delete_student, name='delete_student'),
 
+    # Student Feedback Routes (forwards to p2)
+    path('api/student/<int:student_id>/give-feedback/', views.submit_college_feedback, name='submit_college_feedback'),
+    path('api/student/<int:student_id>/my-feedbacks/', views.my_feedbacks, name='my_feedbacks'),
+
     # API & Swagger Documentation Routes
     path('api/', include(router.urls)),
     path('api/schema/', SpectacularAPIView.as_view(), name='schema'),
